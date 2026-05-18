@@ -1,0 +1,28 @@
+vmType: "vz"
+cpus: 6
+memory: "12GiB"
+disk: "100GiB"
+
+images:
+  - location: "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2"
+    arch: "x86_64"
+  - location: "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-arm64.qcow2"
+    arch: "aarch64"
+
+# サンドボックス用途のためホストとのファイル共有はマウントせず、
+# 必要時のみ scp / rsync で明示的にコピーする方針。
+mounts: []
+
+portForwards:
+  - guestPortRange: [15000, 20000]
+    hostIP: "127.0.0.1"
+
+provision:
+  - mode: system
+    file: provision/system.sh
+  - mode: user
+    file: provision/user.sh
+
+ssh:
+  loadDotSSHPubKeys: true
+  forwardAgent: false
