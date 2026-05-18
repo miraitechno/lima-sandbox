@@ -142,6 +142,8 @@ mise use -g terraform@latest
 
 # Protocol Buffers
 mise use -g buf@latest
+mise use -g go:google.golang.org/protobuf/cmd/protoc-gen-go@latest
+mise use -g go:connectrpc.com/connect/cmd/protoc-gen-connect-go@latest
 
 # Kubernetes
 mise use -g kubectl@latest helm@latest k9s@latest
@@ -160,7 +162,9 @@ mise use -g d2@latest
 | `lazygit` | git 操作 TUI | `lazygit@latest` |
 | `gh-dash` | GitHub Issue / PR ダッシュボード TUI | `aqua:dlvhdr/gh-dash@latest`（mise 標準 registry に無いため aqua backend で取得） |
 | `terraform` | IaC（HashiCorp）。プロジェクト毎の `.mise.toml` でバージョン固定可 | `terraform@latest` |
-| `buf` | Protocol Buffers のビルド・lint | `buf@latest` |
+| `buf` | Protocol Buffers のビルド・lint（コード生成には別途 protoc プラグインが必要） | `buf@latest` |
+| `protoc-gen-go` | Protobuf messages の Go コード生成（`buf generate` から呼ばれる） | `go:google.golang.org/protobuf/cmd/protoc-gen-go@latest` |
+| `protoc-gen-connect-go` | Connect サービス stub の Go コード生成（`buf generate` から呼ばれる） | `go:connectrpc.com/connect/cmd/protoc-gen-connect-go@latest` |
 | `kubectl` | Kubernetes CLI | `kubectl@latest` |
 | `helm` | Kubernetes パッケージマネージャ | `helm@latest` |
 | `k9s` | Kubernetes クラスタ操作 TUI | `k9s@latest` |
